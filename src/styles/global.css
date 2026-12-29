@@ -1,0 +1,587 @@
+:root {
+  --wine: #6b1630;
+  --deep: #4d0e21;
+  --gold: #a98b52;
+  --ink: #27222a;
+  --soft: #625a60;
+  --line: #e3dadb;
+  --tint: #f8f4f3;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  color-scheme: light;
+  font: 17px/1.6 Lato, Arial, sans-serif;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Montserrat, Arial, sans-serif;
+  font-weight: 700;
+  color: var(--wine);
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(30px, 4.4vw, 46px);
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: clamp(21px, 2.4vw, 26px);
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+  max-width: 62ch;
+}
+
+a {
+  color: var(--wine);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.wrap {
+  max-width: 1240px;
+  margin: auto;
+  padding-inline: clamp(20px, 5vw, 64px);
+}
+
+.band {
+  padding-block: clamp(60px, 8vw, 112px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  background: var(--wine);
+  color: #fff;
+  border: 1.5px solid var(--wine);
+  border-radius: 3px;
+  font: 600 15px/1.25 Montserrat, Arial, sans-serif;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--deep);
+}
+
+.btn.line {
+  background: none;
+  color: var(--wine);
+}
+
+.btn.line:hover {
+  background: var(--tint);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+/* Header */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+header .wrap {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-height: 68px;
+}
+
+.name {
+  font: 700 18px Montserrat, Arial, sans-serif;
+  text-decoration: none;
+  margin-right: auto;
+}
+
+nav {
+  display: flex;
+  gap: 26px;
+}
+
+nav a {
+  color: var(--ink);
+  text-decoration: none;
+  padding: 12px 0;
+}
+
+nav a:hover {
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+header .btn {
+  min-height: 44px;
+  padding: 10px 18px;
+}
+
+@media (max-width: 860px) {
+  nav {
+    display: none;
+  }
+}
+
+/* Hero & Strap */
+.hero .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 60px);
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 5.6vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.hero .txt {
+  padding-block: clamp(32px, 5vw, 72px);
+  display: grid;
+  gap: 24px;
+}
+
+.hero p {
+  font-size: clamp(17px, 1.6vw, 20px);
+}
+
+.hero img {
+  align-self: end;
+  width: 100%;
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+.strap {
+  background: var(--wine);
+  color: #fff;
+}
+
+.strap p {
+  max-width: none;
+  padding-block: 24px;
+  font: italic clamp(25px, 3.2vw, 38px)/1.2 "EB Garamond", Georgia, serif;
+}
+
+@media (max-width: 640px) {
+  .hero .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .hero .txt {
+    padding-block: 36px 8px;
+    gap: 18px;
+  }
+
+  .hero img {
+    max-width: 400px;
+  }
+
+  .hero .btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* Services */
+.head {
+  display: grid;
+  gap: 16px;
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+}
+
+.svc {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(22px, 3vw, 36px);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.svc:hover {
+  border-color: #b98a99;
+  box-shadow: 0 8px 28px #6b163014;
+}
+
+.svc > div {
+  display: contents;
+}
+
+.svc ul,
+.topics {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.svc ul {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.svc li {
+  padding-left: 20px;
+  position: relative;
+}
+
+.svc li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--wine);
+}
+
+.svc .btn {
+  justify-self: start;
+  align-self: end;
+  margin-top: 6px;
+}
+
+@media (max-width: 560px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .svc {
+    grid-row: auto;
+    grid-template-rows: none;
+  }
+
+  .svc .btn {
+    justify-self: stretch;
+  }
+}
+
+/* About & Speaking */
+.about {
+  background: var(--tint);
+}
+
+.two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 28px clamp(32px, 7vw, 110px);
+}
+
+.two > div {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+@media (max-width: 560px) {
+  .two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.talk {
+  background: var(--wine);
+  color: #fff;
+}
+
+.talk h2,
+.talk h3 {
+  color: #fff;
+}
+
+.topics li {
+  padding-block: 22px;
+  border-top: 1px solid #ffffff4d;
+}
+
+.topics li:last-child {
+  border-bottom: 1px solid #ffffff4d;
+}
+
+.talk .btn {
+  background: #fff;
+  color: var(--wine);
+  border-color: #fff;
+  justify-self: start;
+}
+
+.talk .btn:hover {
+  background: var(--tint);
+}
+
+/* Writing */
+.posts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 48px);
+  margin-bottom: 40px;
+}
+
+.posts a {
+  text-decoration: none;
+  color: var(--ink);
+  border-top: 3px solid var(--wine);
+  padding-top: 20px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.posts a:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.posts time {
+  color: var(--soft);
+  font-size: 15px;
+}
+
+@media (max-width: 760px) {
+  .posts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Contact & Footer */
+.contact {
+  background: var(--tint);
+}
+
+.contact .wrap {
+  display: grid;
+  gap: 22px;
+}
+
+.mail {
+  font: italic clamp(23px, 4.4vw, 44px)/1.2 "EB Garamond", Georgia, serif;
+  overflow-wrap: anywhere;
+  justify-self: start;
+}
+
+footer {
+  background: var(--deep);
+  color: #fff;
+}
+
+footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  padding-block: 22px;
+  align-items: center;
+}
+
+footer a {
+  color: #fff;
+  padding: 10px 0;
+}
+
+footer span {
+  margin-right: auto;
+}
+
+/* Dialog & Forms */
+dialog {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  color: var(--ink);
+  background: #fff;
+}
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.bar .wrap {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.bar b {
+  font: 700 18px Montserrat, Arial, sans-serif;
+  color: var(--wine);
+}
+
+.bar .btn {
+  min-height: 44px;
+  padding: 10px 18px;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 40px clamp(24px, 5vw, 90px);
+  align-items: start;
+  padding-block: clamp(32px, 5vw, 72px);
+}
+
+.page > div {
+  display: grid;
+  gap: 20px;
+}
+
+.page h2 {
+  font-size: clamp(30px, 4vw, 46px);
+}
+
+.page dl {
+  margin: 0;
+}
+
+.page dl div {
+  border-top: 1px solid var(--line);
+  padding-block: 18px;
+}
+
+.page dt {
+  font-weight: 700;
+  color: var(--wine);
+}
+
+.page dd {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.page dd ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.page .panel {
+  background: var(--tint);
+  border-radius: 16px;
+  padding: clamp(20px, 3.5vw, 40px);
+}
+
+@media (max-width: 560px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+form {
+  display: grid;
+  gap: 18px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+}
+
+label small {
+  font-weight: 400;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  font: 16px/1.4 Lato, Arial, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #8d8086;
+  border-radius: 3px;
+  padding: 11px 12px;
+  min-height: 48px;
+}
+
+textarea {
+  min-height: 104px;
+  resize: vertical;
+}
+
+.note {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.msg {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 16px;
+  margin: 0;
+  font: 16px/1.5 Lato, Arial, sans-serif;
+  max-height: 280px;
+  overflow: auto;
+}
