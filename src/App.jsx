@@ -9,6 +9,7 @@ import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { ServiceDialog } from './components/ServiceDialog';
 import { FORMS } from './data/content';
+import { useScrollReveal } from './hooks/useScrollReveal';
 
 function getFormFromHash() {
   const key = window.location.hash.slice(1);
@@ -17,6 +18,7 @@ function getFormFromHash() {
 
 export function App() {
   const [activeForm, setActiveForm] = useState(() => getFormFromHash());
+  useScrollReveal();
 
   const openForm = useCallback((formKey) => {
     if (!FORMS[formKey]) return;

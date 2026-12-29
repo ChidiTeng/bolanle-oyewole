@@ -6,7 +6,7 @@ export function Hero() {
     <>
       <section className="hero" aria-labelledby="hero-heading">
         <div className="wrap">
-          <div className="txt">
+          <div className="txt hero-enter">
             <h1 id="hero-heading">
               <span className="hero-line">Building businesses;</span>{' '}
               <span className="hero-line">Shaping economies</span>

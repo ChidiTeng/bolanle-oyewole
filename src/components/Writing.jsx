@@ -7,7 +7,7 @@ export function Writing() {
   return (
     <section className="band writing" id="writing" aria-labelledby="writing-heading">
       <div className="wrap">
-        <div className="writing-head">
+        <div className="writing-head" data-reveal="">
           <div>
             <h2 id="writing-heading">Read my thinking</h2>
             <p>On Substack, I write about enterprise, policy and what makes economies work.</p>
@@ -41,6 +41,7 @@ export function Writing() {
               href={featuredPost.href}
               target="_blank"
               rel="noopener noreferrer"
+              data-reveal=""
             >
               <div className="essay-meta">
                 <time dateTime={featuredPost.dateTime}>{featuredPost.dateLabel}</time>
@@ -55,13 +56,15 @@ export function Writing() {
           )}
 
           <div className="essay-stack">
-            {secondaryPosts.map((post) => (
+            {secondaryPosts.map((post, idx) => (
               <a
                 key={post.href}
                 className="essay-card"
                 href={post.href}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-reveal=""
+                style={{ '--delay': `${(idx + 1) * 90}ms` }}
               >
                 <div className="essay-meta">
                   <time dateTime={post.dateTime}>{post.dateLabel}</time>

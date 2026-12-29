@@ -380,7 +380,9 @@ export function ServiceDialog({ activeForm, onClose }) {
           )}
         </div>
         <div className="panel" id="sheet">
-          {renderSheetContent()}
+          <div className="sheet-stage" key={`${activeForm}-${view}`}>
+            {renderSheetContent()}
+          </div>
         </div>
       </div>
     </dialog>

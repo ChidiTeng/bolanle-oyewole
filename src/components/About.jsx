@@ -1,11 +1,15 @@
+import { AboutArtwork } from './EditorialArt';
 import { ExternalArrowIcon } from './Icons';
 
 export function About() {
   return (
     <section className="band about" id="about" aria-labelledby="about-heading">
       <div className="wrap two">
-        <h2 id="about-heading">Strategy that holds up in practice</h2>
-        <div>
+        <div className="about-lead" data-reveal="">
+          <h2 id="about-heading">Strategy that holds up in practice</h2>
+          <AboutArtwork />
+        </div>
+        <div data-reveal="" style={{ '--delay': '90ms' }}>
           <p>
             I began my career in core strategy consulting and later moved into business finance.
             That combination shapes how I work: a strategy should connect to revenue, and a plan

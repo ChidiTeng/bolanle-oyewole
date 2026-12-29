@@ -5,7 +5,7 @@ export function Speaking({ onOpenForm }) {
   return (
     <section className="band talk" id="speaking" aria-labelledby="speaking-heading">
       <div className="wrap two">
-        <div>
+        <div data-reveal="">
           <h2 id="speaking-heading">What I speak about</h2>
           <p>I shape each talk around your audience and the conversation you want to start.</p>
           <a
@@ -22,8 +22,8 @@ export function Speaking({ onOpenForm }) {
           </a>
         </div>
         <ul className="topics">
-          {SPEAKING_TOPICS.map((topic) => (
-            <li key={topic}>
+          {SPEAKING_TOPICS.map((topic, idx) => (
+            <li key={topic} data-reveal="" style={{ '--delay': `${idx * 80}ms` }}>
               <h3>{topic}</h3>
             </li>
           ))}

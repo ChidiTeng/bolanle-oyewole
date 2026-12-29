@@ -12,6 +12,14 @@ const NAV_LINKS = [
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -27,7 +35,7 @@ export function Header() {
       <a className="skip-link" href="#top">
         Skip to main content
       </a>
-      <header>
+      <header className={scrolled ? 'is-scrolled' : undefined}>
         <div className="wrap">
           <a className="brand" href="#top" aria-label="Bolanle Oyewole — Home">
             <Logo size={34} />
