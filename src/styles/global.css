@@ -178,6 +178,71 @@ a:hover .icon-inline {
     transition: none !important;
     animation: none !important;
   }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Motion & Scroll Reveals */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter h1 {
+  animation: riseIn 0.55s var(--ease) both;
+}
+
+.hero-enter p {
+  animation: riseIn 0.55s var(--ease) 0.08s both;
+}
+
+.hero-enter .row {
+  animation: riseIn 0.55s var(--ease) 0.16s both;
+}
+
+.hero img {
+  animation: riseIn 0.65s var(--ease) 0.12s both;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s var(--ease) var(--delay, 0ms),
+    transform 0.55s var(--ease) var(--delay, 0ms),
+    border-color 0.24s var(--ease),
+    box-shadow 0.24s var(--ease),
+    background-color 0.24s var(--ease);
+}
+
+[data-reveal][data-revealed="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sheet-stage {
+  display: grid;
+  gap: 16px;
+  animation: stageIn 0.24s var(--ease) both;
 }
 
 /* Header */
@@ -189,6 +254,12 @@ header {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
+  transition: box-shadow 0.24s var(--ease), border-color 0.24s var(--ease);
+}
+
+header.is-scrolled {
+  box-shadow: 0 8px 24px rgba(39, 34, 42, 0.06);
+  border-bottom-color: rgba(107, 22, 48, 0.14);
 }
 
 header .wrap {
@@ -411,7 +482,7 @@ header .btn {
 
 .svc {
   display: grid;
-  grid-row: span 4;
+  grid-row: span 5;
   grid-template-rows: subgrid;
   row-gap: 18px;
   background: #fff;
@@ -421,6 +492,15 @@ header .btn {
   box-shadow: 0 4px 20px rgba(39, 34, 42, 0.04);
   transition: border-color 0.24s var(--ease), box-shadow 0.24s var(--ease),
     transform 0.24s var(--ease);
+}
+
+.svc-motif {
+  display: block;
+  transition: transform 0.24s var(--ease);
+}
+
+.svc:hover .svc-motif {
+  transform: scale(1.05);
 }
 
 .svc:hover {
@@ -487,6 +567,19 @@ header .btn {
 /* About & Speaking */
 .about {
   background: var(--tint);
+}
+
+.about-lead {
+  display: grid;
+  gap: 28px;
+  align-content: start;
+}
+
+.about-art {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  display: block;
 }
 
 .two {
@@ -695,9 +788,33 @@ header .btn {
   background: var(--tint);
 }
 
-.contact .wrap {
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: 32px clamp(24px, 5vw, 64px);
+  align-items: center;
+}
+
+.contact-body {
   display: grid;
   gap: 22px;
+}
+
+.contact-art {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  justify-self: end;
+}
+
+@media (max-width: 760px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-art {
+    display: none;
+  }
 }
 
 .mail {
