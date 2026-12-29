@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#6b1630" />
+  <rect x="3" y="3" width="58" height="58" rx="11" stroke="#a98b52" stroke-opacity="0.38" stroke-width="1.5" />
+  <!-- Geometric B -->
+  <path
+    d="M16 19H27.5C31.366 19 34.5 22.134 34.5 26C34.5 28.65 33.02 30.95 30.85 32.12C33.42 33.24 35.2 35.8 35.2 38.75C35.2 42.75 31.95 46 27.95 46H16V19Z"
+    stroke="#ffffff"
+    stroke-width="3.2"
+    stroke-linejoin="round"
+  />
+  <path d="M16 32.2H29.2" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" />
+  <!-- Architectural O -->
+  <circle cx="43.5" cy="36.5" r="8.5" stroke="#a98b52" stroke-width="3.2" />
+  <!-- Gold accent dot -->
+  <circle cx="43.5" cy="21.5" r="2.4" fill="#a98b52" />
+</svg>
