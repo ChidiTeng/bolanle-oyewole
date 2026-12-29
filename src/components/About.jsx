@@ -1,8 +1,10 @@
+import { ExternalArrowIcon } from './Icons';
+
 export function About() {
   return (
-    <section className="band about" id="about">
+    <section className="band about" id="about" aria-labelledby="about-heading">
       <div className="wrap two">
-        <h2>Strategy that holds up in practice</h2>
+        <h2 id="about-heading">Strategy that holds up in practice</h2>
         <div>
           <p>
             I began my career in core strategy consulting and later moved into business finance.
@@ -23,9 +25,10 @@ export function About() {
               className="btn line"
               href="https://www.linkedin.com/in/bolanle-oyewole-654996210/"
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
             >
               Connect on LinkedIn
+              <ExternalArrowIcon />
             </a>
           </div>
         </div>

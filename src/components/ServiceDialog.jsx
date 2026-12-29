@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { SETTINGS } from '../config/settings';
 import { FORMS } from '../data/content';
+import { Logo } from './Logo';
+import { CheckCircleIcon, ExternalArrowIcon } from './Icons';
 
 export function ServiceDialog({ activeForm, onClose }) {
   const dialogRef = useRef(null);
@@ -167,8 +169,9 @@ export function ServiceDialog({ activeForm, onClose }) {
             {activeForm === 'strategy-session' ? 'Book a strategy call' : formConfig.title}
           </h3>
           <p className="note">You’ll continue on Nestuge, which opens in a new tab.</p>
-          <a className="btn" id="go" href={externalUrl} target="_blank" rel="noopener">
+          <a className="btn" id="go" href={externalUrl} target="_blank" rel="noopener noreferrer">
             {activeForm === 'strategy-session' ? 'Choose a time and pay' : 'Continue'}
+            <ExternalArrowIcon />
           </a>
         </>
       );
@@ -179,9 +182,12 @@ export function ServiceDialog({ activeForm, onClose }) {
         ['strategic-partner', 'project'].includes(activeForm) && SETTINGS.introCallUrl;
       return (
         <>
-          <h3 tabIndex={-1} id="step" ref={stepRef}>
-            {call ? 'Now choose a time to talk' : 'Thank you, I’ve got it'}
-          </h3>
+          <div className="success-badge">
+            <CheckCircleIcon size={26} />
+            <h3 tabIndex={-1} id="step" ref={stepRef}>
+              {call ? 'Now choose a time to talk' : 'Thank you, I’ve got it'}
+            </h3>
+          </div>
           <p>
             Thank you, {sentFirst}.{' '}
             {call
@@ -189,8 +195,15 @@ export function ServiceDialog({ activeForm, onClose }) {
               : formConfig.thanks || 'I’ve received your message and I’ll reply by email.'}
           </p>
           {call && (
-            <a className="btn" id="call" href={SETTINGS.introCallUrl} target="_blank" rel="noopener">
+            <a
+              className="btn"
+              id="call"
+              href={SETTINGS.introCallUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Choose a time
+              <ExternalArrowIcon />
             </a>
           )}
           {!formConfig.thanks && (
@@ -239,7 +252,7 @@ export function ServiceDialog({ activeForm, onClose }) {
               Edit
             </button>
           </div>
-          <p id="status" role="status">
+          <p id="status" className="status-text" role="status" aria-live="polite">
             {copyStatus}
           </p>
         </>
@@ -335,7 +348,10 @@ export function ServiceDialog({ activeForm, onClose }) {
     <dialog id="dlg" aria-labelledby="dlg-title" ref={dialogRef} onClose={handleNativeClose}>
       <div className="bar">
         <div className="wrap">
-          <b>Bolanle Oyewole</b>
+          <div className="bar-brand">
+            <Logo size={28} />
+            <b>Bolanle Oyewole</b>
+          </div>
           <button
             className="btn line"
             type="button"

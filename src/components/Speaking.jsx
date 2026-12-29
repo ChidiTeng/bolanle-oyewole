@@ -1,11 +1,12 @@
 import { SPEAKING_TOPICS } from '../data/content';
+import { ArrowRightIcon } from './Icons';
 
 export function Speaking({ onOpenForm }) {
   return (
-    <section className="band talk" id="speaking">
+    <section className="band talk" id="speaking" aria-labelledby="speaking-heading">
       <div className="wrap two">
         <div>
-          <h2>What I speak about</h2>
+          <h2 id="speaking-heading">What I speak about</h2>
           <p>I shape each talk around your audience and the conversation you want to start.</p>
           <a
             className="btn"
@@ -17,6 +18,7 @@ export function Speaking({ onOpenForm }) {
             }}
           >
             Invite me to speak
+            <ArrowRightIcon />
           </a>
         </div>
         <ul className="topics">

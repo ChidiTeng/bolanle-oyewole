@@ -1,11 +1,12 @@
 import { SERVICES } from '../data/content';
+import { ArrowRightIcon } from './Icons';
 
 export function Services({ onOpenForm }) {
   return (
-    <section className="band" id="services">
+    <section className="band" id="services" aria-labelledby="services-heading">
       <div className="wrap">
         <div className="head">
-          <h2>Work with me</h2>
+          <h2 id="services-heading">Work with me</h2>
           <p>
             Choose by what you need: one decision resolved, steady support, a defined project, or a
             voice at your event.
@@ -42,6 +43,7 @@ export function Services({ onOpenForm }) {
                 }}
               >
                 {service.cta}
+                <ArrowRightIcon />
               </a>
             </article>
           ))}

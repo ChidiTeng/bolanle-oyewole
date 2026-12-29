@@ -1,12 +1,16 @@
 import portraitImg from '../assets/portrait.jpg';
+import { ExternalArrowIcon } from './Icons';
 
 export function Hero() {
   return (
     <>
-      <section className="hero">
+      <section className="hero" aria-labelledby="hero-heading">
         <div className="wrap">
           <div className="txt">
-            <h1>Building businesses; Shaping economies</h1>
+            <h1 id="hero-heading">
+              <span className="hero-line">Building businesses;</span>{' '}
+              <span className="hero-line">Shaping economies</span>
+            </h1>
             <p>
               I’m Bolanle, a strategy and transformation professional working where business
               strategy, enterprise development and economic policy meet. I help leaders get clear,
@@ -20,9 +24,10 @@ export function Hero() {
                 className="btn line"
                 href="https://boofafrica.substack.com/subscribe"
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
               >
                 Subscribe on Substack
+                <ExternalArrowIcon />
               </a>
             </div>
           </div>
@@ -30,6 +35,8 @@ export function Hero() {
             src={portraitImg}
             width="1024"
             height="1024"
+            fetchPriority="high"
+            decoding="async"
             alt="Portrait of Bolanle Oyewole in a rose shirt, facing the camera"
           />
         </div>

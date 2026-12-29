@@ -1,10 +1,11 @@
 import { SETTINGS } from '../config/settings';
+import { ExternalArrowIcon } from './Icons';
 
 export function Contact() {
   return (
-    <section className="band contact" id="contact">
+    <section className="band contact" id="contact" aria-labelledby="contact-heading">
       <div className="wrap">
-        <h2>Let’s work together</h2>
+        <h2 id="contact-heading">Let’s work together</h2>
         <p>
           Building an enterprise? Transforming an organisation? Convening impactful conversations?
           Start with the option that fits, or write to me directly.
@@ -20,9 +21,10 @@ export function Contact() {
             className="btn line"
             href="https://www.linkedin.com/in/bolanle-oyewole-654996210/"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
           >
             Message me on LinkedIn
+            <ExternalArrowIcon />
           </a>
         </div>
       </div>
