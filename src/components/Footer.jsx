@@ -1,5 +1,5 @@
 import { Logo } from './Logo';
-import { ExternalArrowIcon } from './Icons';
+import { ExternalArrowIcon, LinkedInIcon, SubstackIcon } from './Icons';
 
 export function Footer() {
   return (
@@ -14,10 +14,12 @@ export function Footer() {
           target="_blank"
           rel="noopener noreferrer"
         >
+          <LinkedInIcon size={18} />
           LinkedIn
           <ExternalArrowIcon size={14} />
         </a>
         <a href="https://boofafrica.substack.com" target="_blank" rel="noopener noreferrer">
+          <SubstackIcon size={18} />
           Substack
           <ExternalArrowIcon size={14} />
         </a>

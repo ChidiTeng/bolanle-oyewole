@@ -1,5 +1,5 @@
 import { AboutArtwork } from './EditorialArt';
-import { ExternalArrowIcon } from './Icons';
+import { ExternalArrowIcon, LinkedInIcon } from './Icons';
 
 export function About() {
   return (
@@ -31,6 +31,7 @@ export function About() {
               target="_blank"
               rel="noopener noreferrer"
             >
+              <LinkedInIcon />
               Connect on LinkedIn
               <ExternalArrowIcon />
             </a>

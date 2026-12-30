@@ -1,6 +1,6 @@
 import { SETTINGS } from '../config/settings';
 import { ContactArtwork } from './EditorialArt';
-import { ExternalArrowIcon } from './Icons';
+import { ExternalArrowIcon, LinkedInIcon } from './Icons';
 
 export function Contact() {
   return (
@@ -25,6 +25,7 @@ export function Contact() {
               target="_blank"
               rel="noopener noreferrer"
             >
+              <LinkedInIcon />
               Message me on LinkedIn
               <ExternalArrowIcon />
             </a>

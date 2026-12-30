@@ -1,5 +1,5 @@
 import { WRITING_POSTS } from '../data/content';
-import { ExternalArrowIcon } from './Icons';
+import { ExternalArrowIcon, SubstackIcon } from './Icons';
 
 export function Writing() {
   const [featuredPost, ...secondaryPosts] = WRITING_POSTS;
@@ -19,6 +19,7 @@ export function Writing() {
               target="_blank"
               rel="noopener noreferrer"
             >
+              <SubstackIcon />
               Subscribe on Substack
               <ExternalArrowIcon />
             </a>
