@@ -81,6 +81,34 @@ export const WRITING_POSTS = [
   },
 ];
 
+export const YOUTUBE_CHANNEL = {
+  handleUrl: 'https://www.youtube.com/@BusinessserieswithBolanle/shorts',
+  subscribeUrl: 'https://www.youtube.com/@BusinessserieswithBolanle?sub_confirmation=1',
+};
+
+export const YOUTUBE_SHORTS = [
+  {
+    id: 'G0vxW0cNiM4',
+    title: "Difficulty scaling your business? Here's why",
+    topic: 'Scaling & Growth',
+  },
+  {
+    id: 'WX87hFwbo3g',
+    title: '3 things to note before you start that business',
+    topic: 'Foundations',
+  },
+  {
+    id: 'msjhJpwTFm4',
+    title: 'You have been pricing wrong, watch this!',
+    topic: 'Pricing & Profit',
+  },
+  {
+    id: 'Bc6m6Wpb6Fo',
+    title: 'Your business strategy is rigid, that’s the problem!',
+    topic: 'Strategy',
+  },
+];
+
 const NAME = ['name', 'Your name', 'text', { auto: 'name' }];
 const MAIL = ['email', 'Email address', 'email', { auto: 'email' }];
 const ORG = ['organisation', 'Organisation or business name', 'text', { auto: 'organization' }];

@@ -5,6 +5,7 @@ import { Services } from './components/Services';
 import { About } from './components/About';
 import { Speaking } from './components/Speaking';
 import { Writing } from './components/Writing';
+import { Shorts } from './components/Shorts';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { ServiceDialog } from './components/ServiceDialog';
@@ -62,6 +63,7 @@ export function App() {
         <About />
         <Speaking onOpenForm={openForm} />
         <Writing />
+        <Shorts />
         <Contact />
       </main>
       <Footer />
