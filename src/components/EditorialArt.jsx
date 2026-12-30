@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 export function ServiceMotif({ id }) {
   const common = {
     width: 44,
@@ -121,31 +123,100 @@ export function AboutArtwork() {
 }
 
 export function ContactArtwork() {
+  const [angle, setAngle] = useState(0);
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const deg = Math.atan2(e.clientY - cy, e.clientX - cx) * (180 / Math.PI) + 45;
+    setAngle(deg);
+  };
+
   return (
-    <svg
-      className="contact-art"
-      viewBox="0 0 280 260"
-      fill="none"
+    <div
+      className="contact-art-wrap"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => setAngle(0)}
       aria-hidden="true"
     >
-      <circle cx="150" cy="130" r="102" stroke="#e3dadb" strokeWidth="1.5" />
-      <circle cx="150" cy="130" r="72" stroke="#a98b52" strokeOpacity="0.7" strokeWidth="1.5" strokeDasharray="4 6" />
-      <circle cx="150" cy="130" r="42" stroke="#6b1630" strokeWidth="1.5" />
-      <path
-        d="M36 130h228M150 18v224"
-        stroke="#6b1630"
-        strokeOpacity="0.22"
-        strokeWidth="1.25"
-      />
-      <path
-        d="M92 188L208 72"
-        stroke="#a98b52"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-      <circle cx="150" cy="130" r="6" fill="#6b1630" />
-      <circle cx="208" cy="72" r="4.5" fill="#a98b52" />
-      <circle cx="92" cy="188" r="3.5" fill="#6b1630" fillOpacity="0.45" />
-    </svg>
+      <svg className="contact-art" viewBox="0 0 280 260" fill="none">
+        <defs>
+          <radialGradient id="contactGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#a98b52" stopOpacity="0.22" />
+            <stop offset="65%" stopColor="#6b1630" stopOpacity="0.08" />
+            <stop offset="100%" stopColor="#6b1630" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        {/* Soft ambient glow */}
+        <circle cx="150" cy="130" r="118" fill="url(#contactGlow)" />
+
+        {/* Outer rotating dashed ring */}
+        <circle
+          className="art-ring-outer"
+          cx="150"
+          cy="130"
+          r="102"
+          stroke="#6b1630"
+          strokeOpacity="0.34"
+          strokeWidth="2.25"
+          strokeDasharray="10 8"
+        />
+
+        {/* Middle counter-rotating gold ring */}
+        <circle
+          className="art-ring-mid"
+          cx="150"
+          cy="130"
+          r="72"
+          stroke="#a98b52"
+          strokeWidth="2.5"
+          strokeDasharray="6 7"
+        />
+
+        {/* Inner bold burgundy ring */}
+        <circle
+          className="art-ring-inner"
+          cx="150"
+          cy="130"
+          r="42"
+          stroke="#6b1630"
+          strokeWidth="2.75"
+          fill="#ffffff"
+          fillOpacity="0.55"
+        />
+
+        {/* Crosshair axes */}
+        <path
+          d="M34 130h232M150 14v232"
+          stroke="#6b1630"
+          strokeOpacity="0.28"
+          strokeWidth="1.5"
+        />
+
+        {/* Interactive compass needle & orbital nodes */}
+        <g
+          className="art-needle"
+          style={{
+            transform: `rotate(${angle}deg)`,
+            transformOrigin: '150px 130px',
+          }}
+        >
+          <path
+            d="M84 196L216 64"
+            stroke="#a98b52"
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+          <circle cx="216" cy="64" r="6.5" fill="#a98b52" stroke="#ffffff" strokeWidth="2" />
+          <circle cx="84" cy="196" r="5" fill="#6b1630" />
+        </g>
+
+        {/* Breathing center beacon */}
+        <circle className="art-pulse" cx="150" cy="130" r="14" fill="#6b1630" fillOpacity="0.22" />
+        <circle className="art-core" cx="150" cy="130" r="8" fill="#6b1630" stroke="#ffffff" strokeWidth="2" />
+      </svg>
+    </div>
   );
 }

@@ -1,9 +1,9 @@
-import portraitImg from '../assets/portrait.jpg';
-import { ExternalArrowIcon } from './Icons';
+import portraitImg from '../assets/portrait.png';
+import { ExternalArrowIcon, SubstackIcon } from './Icons';
 
 export function Hero() {
   return (
-    <>
+    <div className="hero-stage">
       <section className="hero" aria-labelledby="hero-heading">
         <div className="wrap">
           <div className="txt hero-enter">
@@ -26,19 +26,27 @@ export function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
+                <SubstackIcon />
                 Subscribe on Substack
                 <ExternalArrowIcon />
               </a>
             </div>
           </div>
-          <img
-            src={portraitImg}
-            width="1024"
-            height="1024"
-            fetchPriority="high"
-            decoding="async"
-            alt="Portrait of Bolanle Oyewole in a rose shirt, facing the camera"
-          />
+          <div
+            className="hero-portrait"
+            onContextMenu={(e) => e.preventDefault()}
+            onDragStart={(e) => e.preventDefault()}
+          >
+            <img
+              src={portraitImg}
+              width="1024"
+              height="1024"
+              fetchPriority="high"
+              decoding="async"
+              draggable={false}
+              alt="Portrait of Bolanle Oyewole in a rose shirt, facing the camera"
+            />
+          </div>
         </div>
       </section>
       <div className="strap">
@@ -46,6 +54,6 @@ export function Hero() {
           <p>Rooted in Africa. Globally relevant.</p>
         </div>
       </div>
-    </>
+    </div>
   );
 }
