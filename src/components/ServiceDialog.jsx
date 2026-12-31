@@ -191,7 +191,7 @@ export function ServiceDialog({ activeForm, onClose }) {
           <p>
             Thank you, {sentFirst}.{' '}
             {call
-              ? `I’ve received your ${activeForm === 'project' ? 'project brief' : 'application'}. Pick a time for our free 20-minute call, so we can talk through your goals and whether we’re a good fit.`
+              ? `I’ve received your ${activeForm === 'project' ? 'project brief' : 'enquiry'}. Pick a time for our free 20-minute call, so we can talk through your goals and whether we’re a good fit.`
               : formConfig.thanks || 'I’ve received your message and I’ll reply by email.'}
           </p>
           {call && (
@@ -265,9 +265,7 @@ export function ServiceDialog({ activeForm, onClose }) {
         : formConfig.button && SETTINGS.formKey
         ? formConfig.button
         : SETTINGS.formKey
-        ? activeForm === 'strategic-partner'
-          ? 'Submit my application'
-          : 'Send my enquiry'
+        ? 'Send my enquiry'
         : 'Prepare my enquiry';
 
     const today = new Date();

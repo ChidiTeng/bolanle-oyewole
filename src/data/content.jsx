@@ -25,7 +25,7 @@ export const SERVICES = [
       'Performance and execution reviews',
       'Ongoing decision-making support',
     ],
-    cta: 'Apply to work with me',
+    cta: 'Work with me',
   },
   {
     id: 'project',
@@ -44,7 +44,7 @@ export const SERVICES = [
     id: 'speaking-invitation',
     title: 'Speaking Engagements',
     description:
-      'Invited sessions where I can share insights and engage your audience.',
+      'I speak at conferences, panels, and organisational programmes on enterprise development, economic policy, and leadership. Invite me to speak at your event.',
     bullets: [
       'Conferences and panels',
       'Guest lectures',
@@ -175,8 +175,8 @@ export const FORMS = {
   },
   'strategic-partner': {
     name: 'Your Strategic Business Partner',
-    title: 'Apply to work with me',
-    subject: 'Strategic partner application',
+    title: 'Work with me',
+    subject: 'Strategic partner enquiry',
     about:
       'Ongoing strategic advisory for business leaders who want experienced support beside them as they build, grow and execute.',
     info: [
@@ -193,11 +193,11 @@ export const FORMS = {
       [
         'What happens next',
         SETTINGS.introCallUrl
-          ? 'Apply, then choose a time for a free 20-minute call. If we’re a good fit, I’ll send a proposal. You commit only after accepting it.'
-          : 'I review your application and, where there’s a fit, arrange a free 20-minute call. You commit only after accepting a proposal.',
+          ? 'Share a few details about your business, then choose a time for a free 20-minute call. If we’re a good fit, I’ll send a proposal. You commit only after accepting it.'
+          : 'I review your enquiry and, where there’s a fit, arrange a free 20-minute call. You commit only after accepting a proposal.',
       ],
     ],
-    note: 'Applying doesn’t commit you to a retainer.',
+    note: 'Reaching out doesn’t commit you to a retainer.',
     fields: [
       NAME,
       MAIL,
@@ -264,7 +264,8 @@ export const FORMS = {
     name: 'Speaking Engagements',
     title: 'Invite me to speak',
     subject: 'Speaking invitation',
-    about: 'Invited sessions where I can share insights and engage your audience.',
+    about:
+      'I speak at conferences, panels, and organisational programmes on enterprise development, economic policy, and leadership. Invite me to speak at your event.',
     info: [
       ['Format', 'Virtual or in person, including international events'],
       [
